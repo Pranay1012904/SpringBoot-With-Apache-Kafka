@@ -5,4 +5,10 @@ spring:
   kafka:
     producer:
       bootstrap-servers: localhost:9092
-      group-id: consumer_group_1
+      group-id: consumer_group_2
+    consumer:
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: com.kafka.consumer.dto.Pojo_1
+        spring.json.trusted.packages: "*"

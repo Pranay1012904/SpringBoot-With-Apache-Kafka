@@ -10,6 +10,6 @@ public class KafkaConfiguration {
     @Bean
     public NewTopic newTopic() {
 
-        return new NewTopic("customTopic_1", 2, (short) 1);
+        return new NewTopic("customTopic_2", 2, (short) 1);
     }
 }

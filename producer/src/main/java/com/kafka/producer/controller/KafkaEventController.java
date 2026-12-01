@@ -1,13 +1,11 @@
 package com.kafka.producer.controller;
 
+import com.kafka.producer.dto.Pojo_1;
 import com.kafka.producer.service.KafkaPublisher;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/producer-app")
@@ -25,6 +23,16 @@ public class KafkaEventController {
             return new ResponseEntity<>("Message Published", HttpStatus.OK);
         } catch (Exception e) {
             //throw new RuntimeException(e);
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PostMapping("/publish")
+    public ResponseEntity<?> sendEvents(@RequestBody Pojo_1 message){
+        try {
+            kafkaPublisher.sendJSONEventToTopic(message);
+            return new ResponseEntity<>("Message Published", HttpStatus.OK);
+        }catch (Exception e){
             return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
